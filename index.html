@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Birthday Surprise!</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      background: #fff0f5;
+      color: #54204b;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: radial-gradient(circle at top, #fff8dc, #ffe4ef 65%, #e9dcff);
+    }
+
+    main {
+      padding: 2rem;
+    }
+
+    .card {
+      max-width: 34rem;
+      padding: clamp(2rem, 8vw, 4rem);
+      border: 2px solid #fff;
+      border-radius: 2rem;
+      background: rgb(255 255 255 / 85%);
+      box-shadow: 0 1rem 3rem rgb(84 32 75 / 15%);
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      color: #bd3478;
+      font-size: clamp(2rem, 8vw, 4rem);
+      line-height: 1.1;
+    }
+
+    p {
+      font-size: 1.25rem;
+    }
+
+    dialog {
+      width: min(28rem, calc(100% - 4rem));
+      border: 0;
+      border-radius: 1.5rem;
+      padding: 2rem;
+      color: #54204b;
+      text-align: center;
+      box-shadow: 0 1rem 4rem rgb(40 10 40 / 30%);
+    }
+
+    dialog::backdrop {
+      background: rgb(52 25 55 / 55%);
+      backdrop-filter: blur(4px);
+    }
+
+    dialog h2 {
+      margin-top: 0;
+      color: #bd3478;
+      font-size: 2rem;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 0.75rem 1.5rem;
+      background: #bd3478;
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card" aria-labelledby="birthday-title">
+      <p aria-hidden="true">🎂 🎉 🎈</p>
+      <h1 id="birthday-title">A little birthday surprise!</h1>
+      <p>Wishing you a day full of smiles, fun, and cake.</p>
+      <p aria-hidden="true">🎈 🎁 🎊</p>
+    </section>
+  </main>
+
+  <dialog id="surprise" aria-labelledby="surprise-title">
+    <p aria-hidden="true">🎉 🎂 🎉</p>
+    <h2 id="surprise-title">HAPPY  BiRTHDAY !!!!!!</h2>
+    <p>Hope your day is absolutely wonderful!</p>
+    <button id="close-surprise" type="button">Celebrate!</button>
+  </dialog>
+
+  <script>
+    const surprise = document.querySelector("#surprise");
+    const closeButton = document.querySelector("#close-surprise");
+
+    surprise.showModal();
+    closeButton.addEventListener("click", () => surprise.close());
+  </script>
+</body>
+</html>
