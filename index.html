@@ -8,8 +8,8 @@
     :root {
       color-scheme: light;
       font-family: system-ui, sans-serif;
-      background: #fff0f5;
-      color: #54204b;
+      color: #3b1557;
+      background: #ff4f9a;
     }
 
     body {
@@ -18,81 +18,149 @@
       display: grid;
       place-items: center;
       text-align: center;
-      background: radial-gradient(circle at top, #fff8dc, #ffe4ef 65%, #e9dcff);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 15%, #ffe75c 0 7%, transparent 7.5%),
+        radial-gradient(circle at 85% 20%, #5cf2d6 0 8%, transparent 8.5%),
+        radial-gradient(circle at 18% 82%, #9b75ff 0 9%, transparent 9.5%),
+        radial-gradient(circle at 88% 85%, #ff8c42 0 8%, transparent 8.5%),
+        linear-gradient(135deg, #ff4f9a, #ff843f 52%, #8b5cf6);
     }
 
     main {
-      padding: 2rem;
+      width: min(100% - 2rem, 42rem);
+      padding: 1rem 0;
     }
 
     .card {
-      max-width: 34rem;
-      padding: clamp(2rem, 8vw, 4rem);
-      border: 2px solid #fff;
-      border-radius: 2rem;
-      background: rgb(255 255 255 / 85%);
-      box-shadow: 0 1rem 3rem rgb(84 32 75 / 15%);
+      position: relative;
+      padding: clamp(2rem, 8vw, 4.5rem) 2rem;
+      border: 5px solid white;
+      border-radius: 2.5rem;
+      background: #fffdf7;
+      box-shadow: 0 1.5rem 4rem rgb(60 15 75 / 25%);
+      transform: rotate(-1deg);
+    }
+
+    .eyebrow {
+      margin: 0 0 0.75rem;
+      color: #ef3e87;
+      font-size: 0.9rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
     }
 
     h1 {
-      margin: 0 0 1rem;
-      color: #bd3478;
-      font-size: clamp(2rem, 8vw, 4rem);
-      line-height: 1.1;
+      margin: 0;
+      color: #542080;
+      font-size: clamp(2.5rem, 10vw, 5rem);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
     }
 
-    p {
+    .intro {
+      max-width: 26rem;
+      margin: 1.5rem auto 0;
+      color: #604a68;
       font-size: 1.25rem;
+      line-height: 1.5;
+    }
+
+    .cake {
+      margin: 1.5rem 0 0;
+      font-size: clamp(3rem, 10vw, 5rem);
+      animation: bob 2.5s ease-in-out infinite;
+    }
+
+    .party {
+      margin: 0 0 1.25rem;
+      font-size: 2rem;
+      letter-spacing: 0.35em;
     }
 
     dialog {
-      width: min(28rem, calc(100% - 4rem));
-      border: 0;
-      border-radius: 1.5rem;
-      padding: 2rem;
-      color: #54204b;
+      box-sizing: border-box;
+      width: min(32rem, calc(100% - 2rem));
+      border: 5px solid white;
+      border-radius: 2rem;
+      padding: clamp(1.75rem, 7vw, 3rem);
+      color: #3b1557;
       text-align: center;
-      box-shadow: 0 1rem 4rem rgb(40 10 40 / 30%);
+      background: linear-gradient(145deg, #fffdf7, #fff0a8);
+      box-shadow: 0 1rem 4rem rgb(40 10 40 / 35%);
     }
 
     dialog::backdrop {
-      background: rgb(52 25 55 / 55%);
+      background: rgb(35 12 55 / 68%);
       backdrop-filter: blur(4px);
     }
 
     dialog h2 {
-      margin-top: 0;
-      color: #bd3478;
-      font-size: 2rem;
+      margin: 0;
+      color: #e72d81;
+      font-size: clamp(2rem, 8vw, 3.25rem);
+      line-height: 1.1;
+      overflow-wrap: anywhere;
+    }
+
+    dialog p:not(.party) {
+      margin: 1rem 0 1.5rem;
+      font-size: 1.2rem;
     }
 
     button {
       border: 0;
       border-radius: 999px;
-      padding: 0.75rem 1.5rem;
-      background: #bd3478;
+      padding: 0.9rem 1.7rem;
+      background: #6b35d4;
       color: white;
       font: inherit;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 0.35rem 0 #49229a;
+      transition: transform 150ms ease, box-shadow 150ms ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0.5rem 0 #49229a;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #3b1557;
+      outline-offset: 4px;
+    }
+
+    @keyframes bob {
+      50% { transform: translateY(-0.5rem) rotate(4deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
   <main>
     <section class="card" aria-labelledby="birthday-title">
-      <p aria-hidden="true">🎂 🎉 🎈</p>
-      <h1 id="birthday-title">A little birthday surprise!</h1>
-      <p>Wishing you a day full of smiles, fun, and cake.</p>
-      <p aria-hidden="true">🎈 🎁 🎊</p>
+      <p class="eyebrow">Today is all about you</p>
+      <h1 id="birthday-title">Let’s<br>celebrate!</h1>
+      <p class="intro">Wishing you a day full of big smiles, happy surprises, and extra cake.</p>
+      <p class="cake" aria-hidden="true">🎂</p>
     </section>
   </main>
 
   <dialog id="surprise" aria-labelledby="surprise-title">
-    <p aria-hidden="true">🎉 🎂 🎉</p>
+    <p class="party" aria-hidden="true">🎉 🎈 🎊</p>
     <h2 id="surprise-title">HAPPY  BiRTHDAY !!!!!!</h2>
     <p>Hope your day is absolutely wonderful!</p>
-    <button id="close-surprise" type="button">Celebrate!</button>
+    <button id="close-surprise" type="button">Let’s celebrate!</button>
   </dialog>
 
   <script>
